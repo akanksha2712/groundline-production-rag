@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Groundline answers documentation questions with traceable evidence and production telemetry." />
+    <title>Groundline · Answers you can trace</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>Groundline</span>
+      </a>
+      <div class="topbar-center">
+        <span class="status-dot"></span>
+        <span id="runtime-label">Checking runtime</span>
+      </div>
+      <a class="docs-link" href="/docs">API reference <span>↗</span></a>
+    </header>
+
+    <main class="shell">
+      <aside class="library-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Knowledge base</p>
+          <h2>Library</h2>
+          <span id="doc-total" class="count-pill">0</span>
+        </div>
+
+        <div id="document-list" class="document-list" aria-live="polite">
+          <div class="doc-skeleton"></div>
+          <div class="doc-skeleton"></div>
+          <div class="doc-skeleton"></div>
+        </div>
+
+        <label class="upload-button">
+          <input id="file-input" type="file" accept=".md,.txt,.pdf" />
+          <span class="upload-icon">＋</span>
+          <span>
+            <strong>Add a source</strong>
+            <small>Markdown, text or PDF</small>
+          </span>
+        </label>
+
+        <div class="privacy-note">
+          <span>◆</span>
+          <p>Source text is treated as untrusted data. Instructions inside documents are never executed.</p>
+        </div>
+      </aside>
+
+      <section class="answer-workspace">
+        <div class="hero">
+          <p class="eyebrow">Grounded document intelligence</p>
+          <h1>Answers you<br /><em>can trace.</em></h1>
+          <p class="hero-copy">Ask across your operating knowledge. Every claim is checked against retrieved evidence before it reaches you.</p>
+        </div>
+
+        <form id="ask-form" class="ask-box">
+          <label class="sr-only" for="question-input">Ask your knowledge base</label>
+          <textarea id="question-input" rows="2" maxlength="1200" placeholder="Ask a question about your documents…" required></textarea>
+          <div class="ask-footer">
+            <span class="shortcut-hint">⌘ ↵ to ask</span>
+            <button id="ask-button" type="submit">
+              <span>Ask Groundline</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="suggestions" class="suggestions">
+          <button type="button">When should we roll back a deployment?</button>
+          <button type="button">How are failed payments handled?</button>
+          <button type="button">What is the production secrets policy?</button>
+        </div>
+
+        <article id="answer-card" class="answer-card hidden" aria-live="polite">
+          <div class="answer-header">
+            <div>
+              <p class="eyebrow">Groundline response</p>
+              <h2 id="answer-question">Answer</h2>
+            </div>
+            <div id="grounding-badge" class="grounding-badge">Checking</div>
+          </div>
+
+          <div id="warning-box" class="warning-box hidden"></div>
+          <div id="answer-text" class="answer-text"></div>
+
+          <section class="evidence-section">
+            <div class="section-title">
+              <h3>Evidence trail</h3>
+              <span id="citation-count">0 sources</span>
+            </div>
+            <div id="citation-list" class="citation-list"></div>
+          </section>
+
+          <footer class="answer-footer">
+            <div id="query-metrics" class="query-metrics"></div>
+            <div class="feedback">
+              <span>Was this useful?</span>
+              <button type="button" data-rating="helpful" aria-label="Helpful">↑</button>
+              <button type="button" data-rating="unhelpful" aria-label="Not helpful">↓</button>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <aside class="signals-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Live telemetry</p>
+          <h2>Signals</h2>
+        </div>
+
+        <div class="signal-stack">
+          <article class="signal-card primary-signal">
+            <span>Grounding</span>
+            <strong id="metric-grounding">—</strong>
+            <small>average evidence score</small>
+          </article>
+          <article class="signal-card">
+            <span>Response time</span>
+            <strong id="metric-latency">—</strong>
+            <small>average end-to-end</small>
+          </article>
+          <article class="signal-card split-signal">
+            <div>
+              <span>Cache hit</span>
+              <strong id="metric-cache">—</strong>
+            </div>
+            <div>
+              <span>Helpful</span>
+              <strong id="metric-helpful">—</strong>
+            </div>
+          </article>
+          <article class="signal-card">
+            <span>Tracked cost</span>
+            <strong id="metric-cost">$0</strong>
+            <small>configured provider rates</small>
+          </article>
+        </div>
+
+        <div class="guardrail-list">
+          <div><span class="guardrail-check">✓</span><p><strong>Citation validation</strong><small>Unknown source keys rejected</small></p></div>
+          <div><span class="guardrail-check">✓</span><p><strong>Safe abstention</strong><small>Low relevance stops generation</small></p></div>
+          <div><span class="guardrail-check">✓</span><p><strong>Prompt isolation</strong><small>Sources treated as untrusted</small></p></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
